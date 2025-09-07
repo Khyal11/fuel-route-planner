@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Route Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .fuel-stop {
+            margin: 5px 0;
+            padding: 5px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .back-button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fuel Route Results</h1>
+        <div class="result">
+            <p><strong>Start Location:</strong> {{ start_location }} ({{ start_coords }})</p>
+            <p><strong>End Location:</strong> {{ end_location }} ({{ end_coords }})</p>
+            <p><strong>Total Distance:</strong> {{ route_distance }}</p>
+            <p><strong>Route Map:</strong> <a href="{{ route_map }}" target="_blank">{{ route_map }}</a></p>
+        </div>
+        <div class="result">
+            <h2>Optimal Fuel Stops</h2>
+            {% if fuel_stops %}
+                {% for stop in fuel_stops %}
+                    <div class="fuel-stop">
+                        <p><strong>Station:</strong> {{ stop.station }} ({{ stop.location }})</p>
+                        <p><strong>Cost:</strong> {{ stop.cost }}</p>
+                        <p><strong>Fuel Needed:</strong> {{ stop.fuel_needed }} gallons @ ${{ stop.price_per_gallon }}/gallon</p>
+                        <p><strong>Distance from Start:</strong> {{ stop.distance_from_start }} miles</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No fuel stops needed or found.</p>
+            {% endif %}
+            <p><strong>Total Fuel Cost:</strong> {{ total_cost }}</p>
+        </div>
+        <a href="{% url 'route_view' %}" class="back-button">Plan Another Route</a>
+    </div>
+</body>
+</html>
